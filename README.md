@@ -4,11 +4,20 @@ A research assistant built from five cooperating LLM agents. You give it a quest
 
 Built from scratch as the final project of SDAIA's *Building Gen AI Apps* program.
 
+```mermaid
+flowchart LR
+    Q([Question]) --> P[Planner]
+    P --> R[Researcher]
+    P --> F[FactChecker]
+    R --> A[Analyst]
+    F --> A
+    A --> W[Writer]
+    W --> Rep([Report])
+    R -. search_web / read_webpage .-> T[(Tool registry)]
+    F -. search_web / read_webpage .-> T
 ```
-Planner ──► Researcher ─┐
-                        ├──► Analyst ──► Writer ──► report
-            FactChecker ┘   (Researcher and FactChecker run in parallel)
-```
+
+Researcher and FactChecker run in parallel. Every step, tool call and cost is traced.
 
 ## Features
 
